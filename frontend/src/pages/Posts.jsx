@@ -182,7 +182,7 @@ const Posts = () => {
   }
 
   return (
-    <div className="min-h-screen bg-black-300">
+    <div className="min-h-screen bg-red-200">
       <Nav />
 
       <main className="container mx-auto px-4 py-8">
@@ -312,6 +312,7 @@ const Posts = () => {
                   <div className="text-sm text-slate-600">
                     Página {currentPage} de {totalPages}
                   </div>
+                  
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
@@ -321,7 +322,6 @@ const Posts = () => {
                     >
                       Anterior
                     </button>
-
                     {[...Array(totalPages)].map((_, index) => {
                       const page = index + 1
                       return (
@@ -330,12 +330,14 @@ const Posts = () => {
                           type="button"
                           onClick={() => setCurrentPage(page)}
                           className={`rounded-2xl px-4 py-2 text-sm font-medium transition ${
-                            currentPage === page
+                         
+                      
+                            currentPage === page 
                               ? 'bg-blue-600 text-white shadow-sm'
                               : 'bg-white text-slate-700 hover:bg-slate-100'
                           }`}
                         >
-                          {page}
+                          {page <= 11 ? page : ""}
                         </button>
                       )
                     })}
